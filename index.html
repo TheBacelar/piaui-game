@@ -6,7 +6,7 @@
 <title>PI.AUÍ — Missão Inovação</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PI.AUÍ"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#2b1b3d">
 <style>
 /* Fontes: Lilita One e Fredoka (SIL Open Font License 1.1) */
@@ -16,7 +16,7 @@
 :root{--ink:#2b1b3d;--sun:#ffc83d;--ter:#e4572e;--leaf:#2fb67c;--sky:#4cc9f0;--paper:#fff4dc;--t1:#ffb36b;--t2:#ff6f61}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#2b1b3d;color:#fff;font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;font-weight:500;touch-action:none}
-#bg{position:fixed;inset:0;background:#2b1b3d;overflow:hidden}#bg svg{display:block}#bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(20,10,40,.5))}
+#bg{position:fixed;top:0;right:0;bottom:0;left:0;background:#2b1b3d;overflow:hidden}#bg svg{display:block}#bg:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(20,10,40,.5))}
 #game{position:relative;height:100%;width:100%;max-width:none;margin:0 auto;display:flex;flex-direction:column;padding:max(6px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
 #game.wide{max-width:min(980px,100%)}
 #top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:34px}
@@ -39,8 +39,8 @@ canvas{border-radius:14px;border:4px solid #1b1030;box-shadow:0 8px 0 rgba(0,0,0
 .dpad button:active,.dpad button.on,.bombbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #1b1030}
 .bombbtn{width:96px;height:96px;border-radius:50%;font-size:34px;background:linear-gradient(#ffe066,#ff9f1c);line-height:1}
 .bombbtn small{display:block;font-size:11px;font-weight:900}
-#ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(27,16,48,.72);z-index:10;touch-action:auto}
-#ov.on{display:flex}
+#ov{position:fixed;top:0;right:0;bottom:0;left:0;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(27,16,48,.72);z-index:10;touch-action:auto}
+#ov.on{display:flex;overflow:auto;-webkit-overflow-scrolling:touch}#ov>*{margin:auto;flex:none}body.tt #bar,body.tt #hearts,body.tt #ttl{display:none}
 #ov.clear{background:transparent}
 .card{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--paper);color:var(--ink);border:4px solid #1b1030;border-radius:22px;box-shadow:0 8px 0 #1b1030;padding:18px;-webkit-user-select:text;user-select:text}
 .card h2{margin:.1em 0 .3em;font-size:24px;line-height:1.15}
@@ -141,10 +141,10 @@ kbd{background:#2b1b3d;color:#fff;border-radius:5px;padding:1px 6px;font-size:12
 
 .spbtn{display:none;position:absolute;right:146px;bottom:22px;width:78px;height:78px;border-radius:50%;border:4px solid #1b1030;font-size:32px;line-height:1;pointer-events:auto;z-index:7;background:radial-gradient(circle at 35% 28%,#fff,#bfefff 45%,#5ec8f2);box-shadow:0 0 0 5px rgba(0,0,0,.14),0 5px 0 #1b1030,inset 0 3px 0 rgba(255,255,255,.7);touch-action:none;animation:pulse 1.1s infinite}
 .spbtn.has{display:block}.spbtn small{display:block;font-family:'Lilita One',sans-serif;font-size:14px;color:#1b1030;margin-top:2px}
-@media (orientation:landscape) and (max-height:560px){.spbtn{right:174px;bottom:30px}}
+@media (orientation:landscape) and (max-height:560px){.spbtn{right:174px;bottom:30px}.title .hero{max-width:210px;border-width:3px}.title .cred{display:none}.title .lead{margin:.3em 0}.title .logo{font-size:44px}}
 
-#top,#bar{width:100%;max-width:1200px;margin-left:auto;margin-right:auto}
-@media (min-width:701px) and (min-height:560px){
+@media (min-width:701px) and (min-height:561px){
+ #top,#bar{width:100%;max-width:1200px;margin-left:auto;margin-right:auto}
  #game{padding:8px 16px 12px}
  #top{min-height:44px}#hearts{font-size:26px}#ttl{font-size:20px}#ttl small{font-size:14px}
  .ib{width:44px;height:42px;font-size:20px}
@@ -660,8 +660,8 @@ function afterQuiz(ok){const g=G,{t,p}=g.quiz;t.used=true;let msg;
   if(free.length){const [x,y]=pick(free);g.enemies.push({type:'copiao',fx:x,fy:y,tx:x,ty:y,mv:0,moving:false,spd:230,dir:'down',wait:800})}msg='Um Copião apareceu no mapa.'}
  if(ok)setTimeout(()=>checkGoal(g),200);
  show(`<div class="card"><h2>${ok?'✅ Mandou bem!':'❌ Quase!'}</h2><p>${esc(g.quiz.q.why)}</p><p><b>${msg}</b></p><button class="btn" data-a="resume">Continuar ▶</button></div>`)}
-function show(html,cls){ov.className='on '+(cls||'');ov.innerHTML=html;if(G)G.paused=true}
-function hide(){ov.className='';ov.innerHTML='';if(G&&!G.over)G.paused=false}
+function show(html,cls){document.body.classList.remove('tt');ov.className='on '+(cls||'');ov.innerHTML=html;if(G)G.paused=true}
+function hide(){document.body.classList.remove('tt');ov.className='';ov.innerHTML='';if(G&&!G.over)G.paused=false}
 
 /* ============ fluxo: duelo ============ */
 function dnames(){const a=($('#dn0')||{}).value,b=($('#dn1')||{}).value;if(a!=null)DS.n[0]=a.trim().slice(0,12);if(b!=null)DS.n[1]=b.trim().slice(0,12)}
@@ -723,7 +723,7 @@ ${veg(130,196,1.1)}${veg(268,196,1.1)}${veg(60,192,.9)}${veg(340,192,.9)}
 </svg>`}
 
 function screenTitle(){G=null;M=null;musStop();rkConfirm=false;themeVars(LV[0].th);hud();
- show(`<div class="title"><div class="gp">🎮 GAME PROJETO PI.AUÍ</div>${efaHero()}<div class="logo">PI.AUÍ</div><div class="sub">MISSÃO INOVAÇÃO</div><p class="lead">Solte Bombas de Ideia, enfrente os vilões da cópia e transforme um problema do Piauí em uma startup!</p><button class="btn" data-a="new">🎮 CAMPANHA (RPG)</button><button class="btn duel" data-a="duel">⚔️ DUELO 2 JOGADORES</button><button class="btn alt" data-a="rank">🏆 RANKING</button>${P.cls?`<button class="btn alt sm" data-a="map">Continuar campanha (${esc(P.name)} · Nv ${P.lv})</button>`:''}<div class="ori"><span>Orientador</span><b>Prof. Lucas Bacelar</b><small>Escola Família Agrícola Baixão do Carlos · Teresina, PI</small></div><p class="small">Funciona offline depois de aberto uma vez.</p><p class="small cred">Ícones: game-icons.net (CC BY 3.0), Lorc, Delapouite e outros autores · Fontes: Lilita One e Fredoka (OFL) · Ilustração da entrada: representação artística</p></div>`,'clear')}
+ show(`<div class="title"><div class="gp">🎮 GAME PROJETO PI.AUÍ</div>${efaHero()}<div class="logo">PI.AUÍ</div><div class="sub">MISSÃO INOVAÇÃO</div><p class="lead">Solte Bombas de Ideia, enfrente os vilões da cópia e transforme um problema do Piauí em uma startup!</p><button class="btn" data-a="new">🎮 CAMPANHA (RPG)</button><button class="btn duel" data-a="duel">⚔️ DUELO 2 JOGADORES</button><button class="btn alt" data-a="rank">🏆 RANKING</button>${P.cls?`<button class="btn alt sm" data-a="map">Continuar campanha (${esc(P.name)} · Nv ${P.lv})</button>`:''}<div class="ori"><span>Orientador</span><b>Prof. Lucas Bacelar</b><small>Escola Família Agrícola Baixão do Carlos · Teresina, PI</small></div><p class="small">Funciona offline depois de aberto uma vez.</p><p class="small cred">Ícones: game-icons.net (CC BY 3.0), Lorc, Delapouite e outros autores · Fontes: Lilita One e Fredoka (OFL) · Ilustração da entrada: representação artística</p></div>`,'clear');document.body.classList.add('tt')}
 function screenClass(){show(`<div class="card"><span class="tagp">Novo jogo</span><h2>Quem é você?</h2><input type="text" id="nm" maxlength="16" placeholder="Seu nome" value=""><p><b>Escolha sua classe:</b></p>${Object.keys(CLSC).map(k=>`<button class="opt cls" data-a="cls" data-k="${k}"><span class="e">${CLSC[k].e}</span><span><b>${CLSC[k].n}</b><small>${CLSC[k].d}</small></span></button>`).join('')}</div>`)}
 function screenMap(){G=null;M=null;hud();
  show(`<div class="card"><span class="tagp">${esc(P.name)} · Nv ${P.lv}</span><h2>Mapa da Jornada</h2><div class="map">${LV.map((L,i)=>{const st=i<P.done?'done':i===P.done?'cur':'lock';return `<button class="node ${st}" ${st==='lock'?'disabled':''} data-a="play" data-i="${i}"><span class="n">${st==='done'?'✅':st==='lock'?'🔒':L.ic}</span><span><b>Fase ${i+1} · ${esc(L.n)}</b><span class="s">${esc(L.sub)}</span></span></button>`}).join('')}</div><button class="btn alt sm" data-a="title">Voltar ao início</button></div>`)}

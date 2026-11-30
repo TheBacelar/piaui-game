@@ -1,4 +1,4 @@
-const CACHE = 'piaui-bomber-v10';
+const CACHE = 'piaui-bomber-v12';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
